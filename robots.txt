@@ -8,7 +8,7 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
-# ===== AI 搜索引擎：放行（让 AI 答案引用我们） =====
+# ===== AI 搜索引擎：放行 =====
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -39,18 +39,25 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
-# ===== 训练型爬虫：放行 GPTBot（内容被训练=品牌曝光），其余不专门接待 =====
+# ===== 训练型爬虫：放行 GPTBot =====
 User-agent: GPTBot
 Allow: /
 
-# ===== 广告爬虫：屏蔽（不做 AdSense，poker 站以 affiliate 变现） =====
+# ===== app-ads.txt 专用抓取工具：必须放行 =====
+User-agent: Google-adstxt
+Allow: /app-ads.txt
+
+# ===== 广告爬虫：只放行 app-ads.txt，其余保持屏蔽 =====
 User-agent: AdsBot-Google
+Allow: /app-ads.txt
 Disallow: /
 
 User-agent: Mediapartners-Google
+Allow: /app-ads.txt
 Disallow: /
 
 User-agent: AdsBot-Google-Mobile
+Allow: /app-ads.txt
 Disallow: /
 
 Sitemap: https://lengmo714.top/sitemap.xml
